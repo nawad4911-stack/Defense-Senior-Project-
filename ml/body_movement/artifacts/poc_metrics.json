@@ -1,0 +1,15 @@
+{
+  "n_train_children": 76,
+  "n_heldout_children": 12,
+  "heldout_child_level": {
+    "accuracy": 0.917,
+    "recall_ASD": 0.833,
+    "specificity": 1.0,
+    "tn": 6,
+    "fp": 0,
+    "fn": 1,
+    "tp": 5
+  },
+  "note": "Only 12 held-out children: a demonstration, not a performance estimate. See the notebook for the repeated child-level cross-validation (about 0.86 accuracy per child).",
+  "mean_latency_ms_per_session": 3.8
+}

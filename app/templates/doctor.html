@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block body %}
+<h1>Doctor review – report #{{ r.id }}</h1>
+<div class="card"><h2>AI screening result (body movement)</h2>
+<p>Child code: <strong>{{ r.child_code }}</strong> · rows analysed: {{ r.n_rows }} · analysis time: {{ r.latency_ms }} ms</p>
+<p>Probability of ASD-related indicators: <strong>{{ '%.1f'|format(r.p_asd*100) }}%</strong>
+<span class="badge {{ r.risk_level.split()[0] }}">{{ r.risk_level }}</span></p>
+<p class="note">Level bands (provisional): below {{ contrib }} Normal · {{ contrib }}–{{ sev }} Autism indicators · above {{ sev }} Severe indicators. Only the body-movement model is active; the eye-gaze model is not available yet.</p>
+<p class="note">{{ disclaimer }}</p>
+{% if truth %}<p class="demo">Demo only – recorded label of this held-out child: <strong>{{ truth.true_label }}</strong> (hidden in the real system).</p>{% endif %}</div>
+<div class="card"><h2>Parent's observations</h2>
+{% set any = false %}{% for key,label in obs_fields %}{% if r.observations.get(key) %}{% set any = true %}<p><strong>{{ label }}:</strong> {{ r.observations[key] }}</p>{% endif %}{% endfor %}
+{% if not r.observations.values()|select|list %}<p class="note">No observations were entered.</p>{% endif %}</div>
+<div class="card"><h2>Confirm or correct the report</h2>
+{% if r.status == 'confirmed' %}<p>Already confirmed: <strong>{{ r.final_level }}</strong> at {{ r.confirmed_at }}. <a href="{{ url_for('parent_view', rid=r.id) }}">Parent view</a></p>
+{% else %}<p class="pending">Status: pending. The parent cannot see this report until you confirm it.</p>
+<form method="post" action="{{ url_for('doctor_confirm', rid=r.id) }}">
+<label for="final_level">Final level</label><select id="final_level" name="final_level">
+{% for l in levels %}<option value="{{ l }}" {{ 'selected' if l==r.risk_level }}>{{ l }}</option>{% endfor %}</select>
+<label for="doctor_note">Doctor's note</label><textarea id="doctor_note" name="doctor_note" maxlength="2000"></textarea>
+<button type="submit">Confirm report</button></form>{% endif %}</div>{% endblock %}

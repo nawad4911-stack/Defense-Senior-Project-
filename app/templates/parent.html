@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<h1>Report for {{ r.child_code }}</h1>
+{% if not summary %}<div class="card"><p class="pending">This report is waiting for the doctor's review. You will see it here once it is confirmed.</p></div>
+{% else %}<div class="card"><h2>Result confirmed by the doctor</h2>
+<p><span class="badge {{ r.final_level.split()[0] }}">{{ r.final_level }}</span></p>
+<p>{{ summary }}</p>
+{% if r.doctor_note %}<h2>Doctor's note</h2><p>{{ r.doctor_note }}</p>{% endif %}
+<p class="note">Confirmed at {{ r.confirmed_at }}.</p></div>{% endif %}{% endblock %}

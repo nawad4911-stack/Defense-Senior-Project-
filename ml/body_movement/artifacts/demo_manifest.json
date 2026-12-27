@@ -1,0 +1,50 @@
+{
+  "session_01.csv": {
+    "true_label": "Typical",
+    "model_p_asd": 0.002
+  },
+  "session_02.csv": {
+    "true_label": "Typical",
+    "model_p_asd": 0.102
+  },
+  "session_03.csv": {
+    "true_label": "ASD",
+    "model_p_asd": 0.221
+  },
+  "session_04.csv": {
+    "true_label": "Typical",
+    "model_p_asd": 0.161
+  },
+  "session_05.csv": {
+    "true_label": "ASD",
+    "model_p_asd": 0.778
+  },
+  "session_06.csv": {
+    "true_label": "ASD",
+    "model_p_asd": 1.0
+  },
+  "session_07.csv": {
+    "true_label": "Typical",
+    "model_p_asd": 0.028
+  },
+  "session_08.csv": {
+    "true_label": "Typical",
+    "model_p_asd": 0.005
+  },
+  "session_09.csv": {
+    "true_label": "ASD",
+    "model_p_asd": 1.0
+  },
+  "session_10.csv": {
+    "true_label": "ASD",
+    "model_p_asd": 0.975
+  },
+  "session_11.csv": {
+    "true_label": "ASD",
+    "model_p_asd": 0.893
+  },
+  "session_12.csv": {
+    "true_label": "Typical",
+    "model_p_asd": 0.217
+  }
+}

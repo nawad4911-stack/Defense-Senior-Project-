@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block body %}
+<h1>New screening session</h1>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+<form method="post" action="{{ url_for('session_submit') }}" enctype="multipart/form-data">
+<div class="card"><h2>1. Child and recorded session</h2>
+<label for="child_code">Child code (no real name)</label>
+<input type="text" id="child_code" name="child_code" value="{{ form.get('child_code','') }}" maxlength="40" placeholder="e.g. CH-001">
+<label for="demo_session">Recorded demo session (children the model never saw in training)</label>
+<select id="demo_session" name="demo_session"><option value="">— choose —</option>
+{% for d in demo %}<option value="{{ d }}" {{ 'selected' if form.get('demo_session')==d }}>{{ d }}</option>{% endfor %}</select>
+<label for="recording">…or upload a recording features file (.csv, same columns as the training data)</label>
+<input type="file" id="recording" name="recording" accept=".csv">
+<p class="note">In the full system this comes from the 3–5 minute child session. In this proof of concept the body-movement features come from a recorded file.</p></div>
+<div class="card"><h2>2. Parent's observations</h2>
+<p class="draft">Draft form: these free-text notes are shown to the doctor and are <strong>not scored</strong>. They will be replaced by a validated questionnaire chosen with the clinical consultants.</p>
+{% for key,label in obs_fields %}<label for="{{ key }}">{{ label }}</label><textarea id="{{ key }}" name="{{ key }}" maxlength="1000">{{ form.get(key,'') }}</textarea>{% endfor %}</div>
+<button type="submit">Run screening and create report</button></form>{% endblock %}

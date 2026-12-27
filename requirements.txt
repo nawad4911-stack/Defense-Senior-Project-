@@ -1,0 +1,8 @@
+flask>=2.3
+pandas
+numpy
+scipy
+scikit-learn
+joblib
+openpyxl      # only needed for train_poc_model.py (reads the xlsx)
+pytest        # only needed to run the tests
