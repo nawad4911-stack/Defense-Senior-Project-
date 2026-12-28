@@ -24,7 +24,7 @@ python -m ml.body_movement.train_poc_model path/to/Final_dataset.xlsx
 
 ## Other documents
 - `RESULTS.md` – results, baseline, held-out check, speed, limitations (for the Evaluation & Results part)
-- `docs/ARCHITECTURE.md` – how the POC maps to the Defense I design and what changed
+- `ARCHITECTURE.md` – how the POC maps to the Defense I design and what changed
 
 ## Note about library versions
 The saved model was created with scikit-learn 1.9.1. If your version differs you will see an `InconsistentVersionWarning`; the tests still pass, but for a clean demo rebuild the model once with the command above (it needs `Final_dataset.xlsx`).

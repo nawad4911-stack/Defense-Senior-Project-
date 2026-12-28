@@ -38,3 +38,14 @@ Same logistic-regression model, row-level accuracy under different splits: naive
 - Small data (about 88 children); results come from one lab dataset and may not transfer to new settings.
 - The eye-gaze and hand-movement models are not part of this POC (data access pending / not available).
 - No login, encryption at rest, or validated parent questionnaire in the POC.
+
+## 7. Improvement attempts (nested child-level cross-validation, per child)
+- **Logistic regression (A5, fixed settings)**: accuracy 0.864 (std over repeats 0.034), recall ASD 0.837, specificity 0.894, AUC 0.94
+- **SVM (RBF) (A5, fixed settings)**: accuracy 0.879 (std over repeats 0.037), recall ASD 0.865, specificity 0.894, AUC 0.954
+- **Random forest (A5, fixed settings)**: accuracy 0.852 (std over repeats 0.011), recall ASD 0.844, specificity 0.862, AUC 0.926
+- **LR, C tuned (nested)**: accuracy 0.875 (std over repeats 0.03), recall ASD 0.858, specificity 0.894, AUC 0.94
+- **SVM, C and gamma tuned (nested)**: accuracy 0.871 (std over repeats 0.024), recall ASD 0.851, specificity 0.894, AUC 0.95
+- **LR + best-100 features (nested)**: accuracy 0.826 (std over repeats 0.026), recall ASD 0.773, specificity 0.886, AUC 0.922
+- **Soft vote LR + SVM + RF**: accuracy 0.875 (std over repeats 0.02), recall ASD 0.865, specificity 0.886, AUC 0.952
+
+In our run no variant is clearly better than the simple fixed models: the differences are within the repeat-to-repeat spread (about 0.02-0.03). We keep logistic regression (probabilities, interpretable). One random 70/15/15 child split of the SVM gives test accuracy anywhere between 0.55 and 0.99 (median 0.85, about 14 test children), which is why we report repeated child-level cross-validation instead of a single split.
