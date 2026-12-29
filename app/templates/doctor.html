@@ -2,9 +2,10 @@
 <h1>Doctor review – report #{{ r.id }}</h1>
 <div class="card"><h2>AI screening result (body movement)</h2>
 <p>Child code: <strong>{{ r.child_code }}</strong> · rows analysed: {{ r.n_rows }} · analysis time: {{ r.latency_ms }} ms</p>
-<p>Probability of ASD-related indicators: <strong>{{ '%.1f'|format(r.p_asd*100) }}%</strong>
-<span class="badge {{ r.risk_level.split()[0] }}">{{ r.risk_level }}</span></p>
-<p class="note">Level bands (provisional): below {{ contrib }} Normal · {{ contrib }}–{{ sev }} Autism indicators · above {{ sev }} Severe indicators. Only the body-movement model is active; the eye-gaze model is not available yet.</p>
+<div class="result"><p class="pct">{{ '%.1f'|format(r.p_asd*100) }}%</p>
+<p class="pct-label">Probability of ASD-related indicators</p>
+<p><span class="badge big {{ r.risk_level.split()[0] }}">{{ r.risk_level }}</span></p></div>
+<p class="note">Level bands (provisional): below {{ contrib }} Normal · {{ contrib }}–{{ sev }} Autism indicators · above {{ sev }} Severe indicators.</p>
 <p class="note">{{ disclaimer }}</p>
 {% if truth %}<p class="demo">Demo only – recorded label of this held-out child: <strong>{{ truth.true_label }}</strong> (hidden in the real system).</p>{% endif %}</div>
 <div class="card"><h2>Parent's observations</h2>
